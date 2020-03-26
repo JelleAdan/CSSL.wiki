@@ -62,7 +62,7 @@ The `EventGeneratorBase` class is derived from `SchedulingElementBase`. In addit
 
 ### CSSLQueue and CSSLQueueObject
 
-The `CSSLQueue<T>` class is derived from `ModelElementBase` and is intended to hold objects of type `T` that must wait within the simulation. The type `T` must be derived from the `CSSLQueueObject<T>` class, where `T` is the derived class itself. The synergy between `CSSLQueue<T>` and `CSSLQueueObject<T>` ensures that the property `MyQueue` in the `CSSLQueueObject<T>` is always set correctly. `CSSLQueue<T>` provides the following methods: 
+The `CSSLQueue<T>` class is derived from `ModelElementBase` and is intended to hold objects of type `T` that must wait within the simulation. The generic type `T` must be derived from the `CSSLQueueObject<T>` class, where `T` is the derived class itself. The synergy between `CSSLQueue<T>` and `CSSLQueueObject<T>` ensures that the property `MyQueue` in the `CSSLQueueObject<T>` is always set correctly. `CSSLQueue<T>` provides the following methods: 
 
 * `EnqueueLast(T)` adds an item to the end of the queue. 
 * `DequeueAt(int)` retrieves and removes an item `T` from a specified position in the queue
