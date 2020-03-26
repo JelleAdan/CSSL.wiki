@@ -36,7 +36,25 @@ Within DES the ability to schedule and execute events is a necessity. In CSSL th
 
 # Model
 
-The `Model` serves as a container for all instances that implement the `ModelElementBase` class. 
+The `Model` instance is a key component within CSSL since it contains the actual simulation model. It serves as a container for all instances derived from the `ModelElementBase` class. 
+
+### ModelElementBase
+Classes derived from `ModelElementBase` can be used to describe elements of the simulation model, e.g. machines, buffers, operators, dispatchers, ... To build and run a CSSL simulation model, the user must define its own classes derived from `ModelElementBase` to describe the modeling situation. This base class contains the following basic features:
+
+* A unique `Id` which is automatically generated
+* A required `Name` of the element
+* A reference to the parent `ModelElementBase`, `Parent`
+* The properties `GetTime` to retrieve the current simulation time, `GetPreviousEventTime` to retrieve the simulation time at which the previous event was executed and `GetWallClockTime` to retrieve the current wall clock time
+* It implements an observer design pattern which enables a class derived from `ObserverBase` to subscribe to the element, via the `Subscribe(ObserverBase)` method, to register and receive notification from the element
+* `DoBeforeExperiment()`, `DoBeforeReplication()`, `DoAfterReplication()`, `DoAfterExperiment()` are empty methods in which standard recurring actions can be provided that every model element executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
+
+### SchedulingElementBase
+
+The `SchedulingElementBase` class is derived from `ModelElementBase`. It contains one additional feature, namely, access to the `Executive` class via the method `ScheduleEvent(double,CSSLEventAction)`. The first parameter is a time and the second argument is a delegate of type `CSSLEventAction`. This method demands the `Executive` to create an instance of `CSSLEvent` and schedule it at the specified time. 
+
+### CSSLEvent 
+
+In CSSL an instance of the `CSSLEvent` class represents an event. Most importantly, it contains an action `CSSLEventAction` and the time at which this action must be executed. The `CSSLEventAction` is a delegate with the signature `public void(CSSLEvent)`.
 
 # Observers
 
