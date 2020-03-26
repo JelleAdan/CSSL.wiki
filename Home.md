@@ -23,15 +23,28 @@ Jump to:
 
 # Experiment
 
-[Experiment](https://github.com/JelleAdan/CSSL/wiki/Experiment)
+In the `Experiment` class the user can design a simulation experiment by specifying the following properties:
+* `LengthOfExperimentWallClock` Sets a limit on the wall clock time for the complete experiment
+* `LengthOfReplication` Sets a limit on the simulated time for a single replication, includes `LengthOfWarmUp`
+* `LengthOfReplicationWallClock` Sets a limit on the wall clock time for a single replication, includes `LengthOfWarmUp`
+* `LengthOfWarmUp` Specifies the warm-up time for a simulation replication
+* `NumberOfReplications` Specifies the number of replications
 
 # Executive
 
+Within DES the ability to schedule and execute events is a necessity. In CSSL the executive is responsible for the execution of events. The executive holds a data structure that implements the `ICalendar` interface that stores all scheduled events. In DES, this is sometimes also called the future event set (FES). By default, this is calendar based on a `List<CSSLEvent>`. The user can implement a custom calendar and provide an instance to the executive via the `Executive.SetCalendar(ICalendar)` method.
+
 # Model
+
+
 
 # Observers
 
 # Settings
+
+In the `Settings` class the following properties can be specified:
+* `FixSeed` ensures the same seed for all `ExtendedRandom` instances used in classes derived from `Distribution`
+* `Verbose` enables verbose output to the console
 
 # Utilities
 
