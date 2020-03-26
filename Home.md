@@ -1,12 +1,13 @@
-# Discrete Event Simulation (DES)
+# C# Simulation Library (CSSL)
+
+## Discrete Event Simulation (DES)
 
 The C# simulation library (CSSL) is a framework for discrete event simulation (abbreviated DES). Discrete event simulation is a technique to simulate the behavior and performance of systems. DES models a system as a series separate, discrete, events. This makes DES a highly efficient simulation technique when compared to alternatives such as, for example, discrete time interval simulation. 
 
 ![](https://github.com/JelleAdan/Images/blob/master/Jelle/DES.png)
 
-# C# Simulation Library (CSSL)
-
-On a high level, CSSL comprises the following elements.
+## Overview
+CSSL is a C# class library. On a high level, CSSL comprises the following elements.
 
 ![](https://github.com/JelleAdan/Images/blob/master/Jelle/CSSL.png)
 
