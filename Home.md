@@ -36,7 +36,7 @@ Within DES the ability to schedule and execute events is a necessity. In CSSL th
 
 # Model
 
-
+The `Model` serves as a container for all instances that implement the `ModelElementBase` class. 
 
 # Observers
 
