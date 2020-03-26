@@ -1,2 +1,3 @@
 # Discrete Event Simulation (DES)
-![](Images/Jelle/AssemblyLine.png)
+
+![](https://github.com/JelleAdan/Images/blob/master/Jelle/AssemblyLine.png)
