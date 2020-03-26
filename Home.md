@@ -1,3 +1,2 @@
 # Discrete Event Simulation (DES)
-
-[[Images/Jelle/AssemblyLine.png]]
+![](Images/Jelle/AssemblyLine.png)
