@@ -12,5 +12,7 @@ On a high level, CSSL comprises the following elements.
 
 The starting point for any simulation is always the "Simulation" component, which by default contains instances of the "Experiment", "Executive", "Model" and "Observers" classes. Separately, CSSL contains the settings and utilities classes. The functionality of each of these elements is described in the respective sections. Furthermore, a walk-through example is provided to illustrate the capabilities of CSSL. 
 
+[Experiment](https://github.com/JelleAdan/CSSL/wiki/Experiment)
+
 
 
