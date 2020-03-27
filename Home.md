@@ -47,7 +47,7 @@ Classes derived from `ModelElementBase` can be used to describe elements of the 
 * It implements an observer design pattern which enables a class derived from `ModelElementObserverBase` to subscribe to the element, via the `Subscribe(ModelElementObserverBase)` method, and upon calling `NotifyObservers(ModelElementBase)` method all observer subscribed to the element receive notification from the element
 * `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every model element automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
 
-### SchedulingElementBase
+### SchedulingElementBase : ModelElementBase
 
 The `SchedulingElementBase` class is derived from `ModelElementBase`. It contains one additional feature, namely, access to the `Executive` class via the method `ScheduleEvent(double,CSSLEventAction)`. The first parameter is a time and the second argument is a delegate of type `CSSLEventAction`. This method demands the `Executive` to create an instance of `CSSLEvent` and schedule it at the specified time. 
 
@@ -55,7 +55,7 @@ The `SchedulingElementBase` class is derived from `ModelElementBase`. It contain
 
 In CSSL an instance of the `CSSLEvent` class represents an event. Most importantly, it contains an action `CSSLEventAction` and the time at which this action must be executed. The `CSSLEventAction` is a delegate with the signature `public void(CSSLEvent)`.
 
-### EventGeneratorBase
+### EventGeneratorBase : SchedulingElementBase : ModelElementBase
 
 The `EventGeneratorBase` class is derived from `SchedulingElementBase`. In addition, its constructor requires a class that is derived from `Distribution`, that specifies the inter event time. It also requires implementation of the `HandleGeneration` method. By default, the `DoBeforeReplication()` method ensures that the generation of events starts immediately at the start of a replication. 
 
