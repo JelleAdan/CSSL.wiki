@@ -39,3 +39,7 @@ In order to examine the performance of the system for different load balancing p
 * `ServerPoolObserver : ModelElementObserverBase`
 
 ## Building the solution
+
+Create the observer part
+`Simulation sim = new Simulation("DataCenterSimulation", @"C:\CSSL")`
+
