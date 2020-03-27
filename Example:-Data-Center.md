@@ -40,6 +40,7 @@ In order to examine the performance of the system for different load balancing p
 
 ## Building the solution
 
-Create the observer part
+Instantiate the simulation.
+
 `Simulation sim = new Simulation("DataCenterSimulation", @"C:\CSSL")`
 
