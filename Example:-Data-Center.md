@@ -18,3 +18,10 @@ In order to examine the performance of the system for different load balancing p
 
 # Description of the simulation
 
+## Model Elements
+
+![](https://github.com/JelleAdan/Images/blob/master/Patrick/DataCenter_ModelElements.svg)
+
+## Observers
+
+## Building the solution
