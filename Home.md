@@ -11,7 +11,7 @@ CSSL is a C# class library for .NET Core 2.1. On a high level, CSSL comprises th
 
 ![](https://github.com/JelleAdan/Images/blob/master/Jelle/CSSL.png)
 
-The starting point for any simulation is always the "Simulation" component, which by default contains instances of the "Experiment", "Executive", "Model" and "Observers" classes. Separately, CSSL contains the settings and utilities classes. The functionality of each of these elements is described in the respective sections. Furthermore, a walk-through example is provided to illustrate the capabilities of CSSL. 
+The starting point for any simulation is always the "Simulation" component, which by default contains instances of the "Experiment", "Executive", "Model" and "Observers" classes. Separately, CSSL contains the settings class and utilities namespace. The functionality of each of these elements is described in the respective sections. Furthermore, a walk-through example is provided to illustrate the capabilities of CSSL. 
 
 Jump to:
 * [Experiment](#experiment)
