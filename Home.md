@@ -55,11 +55,7 @@ The `SchedulingElementBase` class is derived from `ModelElementBase`. It contain
 
 The `EventGeneratorBase` class is derived from `SchedulingElementBase`. In addition, its constructor requires a class that is derived from `Distribution`, that specifies the inter event time. It also requires implementation of the `HandleGeneration` method. By default, the `DoBeforeReplication()` method ensures that the generation of events starts immediately at the start of a replication. 
 
-### CSSLEvent 
-
-In CSSL an instance of the `CSSLEvent` class represents an event. Most importantly, it contains an action `CSSLEventAction` and the time at which this action must be executed. The `CSSLEventAction` is a delegate with the signature `public void(CSSLEvent)`.
-
-### CSSLQueue and CSSLQueueObject
+### CSSLQueue : ModelElementBase and CSSLQueueObject
 
 The `CSSLQueue<T>` class is derived from `ModelElementBase` and is intended to hold objects of type `T` that must wait within the simulation. The generic type `T` must be derived from the `CSSLQueueObject<T>` class, where `T` is the derived class itself. The synergy between `CSSLQueue<T>` and `CSSLQueueObject<T>` ensures that the property `MyQueue` in the `CSSLQueueObject<T>` is always set correctly. `CSSLQueue<T>` provides the following methods: 
 
@@ -68,6 +64,10 @@ The `CSSLQueue<T>` class is derived from `ModelElementBase` and is intended to h
 * `DequeueFirst()` retrieves and removes the first item `T` from the queue
 
 Furthermore, it contains a property `Length` which returns the current length of the queue. By default, a `CSSLQueue<T>` is automatically emptied at the start of a replication. 
+
+### CSSLEvent 
+
+In CSSL an instance of the `CSSLEvent` class represents an event. Most importantly, it contains an action `CSSLEventAction` and the time at which this action must be executed. The `CSSLEventAction` is a delegate with the signature `public void(CSSLEvent)`.
 
 # Observers
 
