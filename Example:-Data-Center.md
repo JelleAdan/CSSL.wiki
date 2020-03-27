@@ -22,6 +22,20 @@ In order to examine the performance of the system for different load balancing p
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/DataCenter_ModelElements.svg)
 
+* `DataCenter`
+* `JobGenerator`
+* `Dispatcher`
+* `ServerPool`
+
+## Queue and queue objects
+
+* `CSSLQueue<Job>`
+* `Job : CSSLQueueObject<Job>`
+
 ## Observers
+
+* `DataCenterObserver : ModelElementObserverBase`
+* `DispatcherObserver : ModelElementObserverBase`
+* `ServerPoolObserver : ModelElementObserverBase`
 
 ## Building the solution
