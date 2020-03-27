@@ -22,10 +22,10 @@ In order to examine the performance of the system for different load balancing p
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/DataCenter_ModelElements.svg)
 
-* `DataCenter`
-* `JobGenerator`
-* `Dispatcher`
-* `ServerPool`
+* `DataCenter : ModelElementBase`
+* `JobGenerator : EventGeneratorBase`
+* `Dispatcher : SchedulingElementBase`
+* `ServerPool : SChedulingElementBase`
 
 ## Queue and queue objects
 
