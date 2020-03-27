@@ -72,6 +72,10 @@ Furthermore, it contains a property `Length` which returns the current length of
 
 # Observers
 
+The `Observers` class serves as a container for instances derived from the `ObserverBase` class. Like `ModelElementBase` it has the following basic features:
+* A unique `Id` which is automatically generated
+* A required `Name` of the element
+
 # Settings
 
 In the `Settings` class the following properties can be specified:
