@@ -77,8 +77,11 @@ Similar to `ModelElementBase`, the `ModelElementObserverBase` class has has the 
 * A unique `Id` which is automatically generated
 * A unique `Name` which is automatically generated
 * The properties `GetTime` to retrieve the current simulation time, `GetPreviousEventTime` to retrieve the simulation time at which the previous event was executed and `GetWallClockTime` to retrieve the current wall clock time
-* `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every observer automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
 * When `Settings.LogObservers` is set to `true` is contains an instance of `StreamWriter` called `Writer` that can be used within the class to write output to a `.txt` file named after the instance `Name` property
+* `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every observer automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
+* Additionally, it contains the methods `OnWarmUp(ModelElementBase)`, `OnInitialized(ModelElementBase)` and `OnUpdate(ModelElementBase)`
+
+
 
 # Settings
 
