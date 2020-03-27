@@ -40,13 +40,12 @@ The `Model` instance is a key component within CSSL since it contains the actual
 
 ### ModelElementBase
 Classes derived from `ModelElementBase` can be used to describe elements of the simulation model, e.g. machines, buffers, operators, dispatchers, ... To build and run a CSSL simulation model, the user must define its own classes derived from `ModelElementBase` to describe the modeling situation. This base class contains the following basic features:
-
 * A unique `Id` which is automatically generated
 * A required `Name` of the element
 * A reference to the parent `ModelElementBase`, `Parent`
 * The properties `GetTime` to retrieve the current simulation time, `GetPreviousEventTime` to retrieve the simulation time at which the previous event was executed and `GetWallClockTime` to retrieve the current wall clock time
-* It implements an observer design pattern which enables a class derived from `ObserverBase` to subscribe to the element, via the `Subscribe(ObserverBase)` method, to register and receive notification from the element
-* `DoBeforeExperiment()`, `DoBeforeReplication()`, `DoAfterReplication()`, `DoAfterExperiment()` are empty methods in which standard recurring actions can be provided that every model element executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
+* It implements an observer design pattern which enables a class derived from `ObserverBase` to subscribe to the element, via the `Subscribe(ObserverBase)` method, to register and receive notification from the element upon calling the `NotifyObservers(ModelElementBase)` method
+* `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every model element automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
 
 ### SchedulingElementBase
 
@@ -72,9 +71,14 @@ Furthermore, it contains a property `Length` which returns the current length of
 
 # Observers
 
-The `Observers` class serves as a container for instances derived from the `ObserverBase` class. Like `ModelElementBase` it has the following basic features:
+The `Observers` class serves as a container for instances derived from the `ObserverBase` class. Similar to `ModelElementBase` it has the following basic features:
 * A unique `Id` which is automatically generated
-* A required `Name` of the element
+* A unique `Name` which is automatically generated
+* The properties `GetTime` to retrieve the current simulation time, `GetPreviousEventTime` to retrieve the simulation time at which the previous event was executed and `GetWallClockTime` to retrieve the current wall clock time
+* `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every observer automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
+* When `Settings.LogObservers` is set to `true` is contains an instance of `StreamWriter` called `Writer` that can be used within the class to write output to a `.txt` file named after the instance `Name` property
+
+Classes derived from `ObserverBase` can not subscribe to a class derived from `ModelElementBase`. For this specific purpose another the user must derive a class from `ModelElementBase`, which  
 
 # Settings
 
@@ -84,4 +88,8 @@ In the `Settings` class the following properties can be specified:
 
 # Utilities
 
+The `Utilities` namespace contains:
+* Numerous classes derived from `Distribution` 
+* The helper classes `Statistic` and `WeightedStatistic` for the collection of data and calculation of basic statistics, which implement the `Collect(double)` and `Collect(double,double)` methods respectively
 
+# Output
