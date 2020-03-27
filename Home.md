@@ -81,7 +81,11 @@ Similar to `ModelElementBase`, the `ModelElementObserverBase` class has has the 
 * `OnExperimentStart()`, `OnReplicationStart()`, `OnReplicationEnd()`, `OnExperimentEnd()` are empty methods in which standard recurring actions can be provided that every observer automatically executes prior to an experiment, prior to a replication, after a replication and after an experiment respectively
 * Additionally, it contains the methods `OnWarmUp(ModelElementBase)`, `OnInitialized(ModelElementBase)` and `OnUpdate(ModelElementBase)`
 
+When the `NotifyObservers(ModelElementBase)` method is called from within a class derived from `ModelElementBase`, dependent on the current state of the simulation, a method is called in the class derived from `ModelElementObserverBase`, as illustrated in the image below.
 
+![](https://github.com/JelleAdan/Images/blob/master/Jelle/ModelElementObserverStates.svg)
+
+For convenience, the `CSSL.Observer` namespace contains the `Variable<T>` class. This class takes track of a variable's current value, previous value, time of last update and time of previous update. 
 
 # Settings
 
