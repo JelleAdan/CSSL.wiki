@@ -101,4 +101,4 @@ The `Utilities` namespace contains:
 
 # Output
 
-`Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")
+`Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")`
