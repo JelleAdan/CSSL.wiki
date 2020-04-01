@@ -100,3 +100,5 @@ The `Utilities` namespace contains:
 * The helper classes `Statistic` and `WeightedStatistic` for the collection of data and calculation of basic statistics, which implement the `Collect(double)` and `Collect(double,double)` methods respectively
 
 # Output
+
+`Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")
