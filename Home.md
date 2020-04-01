@@ -101,6 +101,13 @@ The `Utilities` namespace contains:
 
 # Output
 
-`Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")`
+The output files are automatically saved in the specified directory under the name of the experiment, which both have to be specified in the constructor of the simulation. If the directory does not exist yet, the directory is created. If the directory already exists, a new directory with a _counter behind the original directory is created. Within this directory each replication has a separate folder.
+
+For example, if one constructs following simulation
+
+`Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")`,
+
+and runs the simulation for 3 separate times, with each 3 replications, the directories shown below are created.
+
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenOutputDirectories.PNG)
