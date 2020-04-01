@@ -102,3 +102,5 @@ The `Utilities` namespace contains:
 # Output
 
 `Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")`
+
+![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenOutputDirectories.PNG)
