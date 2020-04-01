@@ -49,7 +49,7 @@ Classes derived from `ModelElementBase` can be used to describe elements of the 
 
 ### SchedulingElementBase : ModelElementBase
 
-The `SchedulingElementBase` class is derived from `ModelElementBase`. It contains one additional feature, namely, access to the `Executive` class via the method `ScheduleEvent(double,CSSLEventAction)`. The first parameter is a time and the second argument is a delegate of type `CSSLEventAction`. This method demands the `Executive` to create an instance of `CSSLEvent` and schedule it at the specified time. 
+The `SchedulingElementBase` class is derived from `ModelElementBase`. It contains one additional feature, namely, access to the `Executive` class via the method `ScheduleEvent(double,CSSLEventAction)`. The first parameter is a time and the second argument is a delegate of type `CSSLEventAction`. This method demands the `Executive` to create an instance of `CSSLEvent` and schedule it at the specified time. Additionally, this class contains a method `ScheduleEndEvent(double)`, via which the user can schedule an event that ends the current replication at specified time. 
 
 ### EventGeneratorBase : SchedulingElementBase : ModelElementBase
 
