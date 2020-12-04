@@ -93,6 +93,8 @@ In the `Settings` class the following properties can be specified:
 * `FixSeed` ensures the same seed for all `ExtendedRandom` instances used in classes derived from `Distribution`
 * `Verbose` enables verbose output to the console
 
+Make sure that these settings are set before the model is build.
+
 # Utilities
 
 The `Utilities` namespace contains:
