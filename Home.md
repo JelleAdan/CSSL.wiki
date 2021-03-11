@@ -92,6 +92,8 @@ For convenience, the `CSSL.Observer` namespace contains the `Variable<T>` class.
 In the `Settings` class the following properties can be specified:
 * `FixSeed` ensures the same seed for all `ExtendedRandom` instances used in classes derived from `Distribution`
 * `Verbose` enables verbose output to the console
+* `WriteOutput` creates directories for output and initializes `Writer` and `ExperimentWriter` in all observers
+* `NotifyObservers` enables the notification of observers 
 
 Make sure that these settings are set before the model is build.
 
@@ -110,6 +112,8 @@ For example, if one constructs following simulation
 `Simulation sim = new Simulation("SomeSimulation", @"C:\CSSL")`,
 
 and runs the simulation for 3 separate times, with each 3 replications, the directories shown below are created.
+
+See also [Settings](#settings).
 
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenOutputDirectories.PNG)
