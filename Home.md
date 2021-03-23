@@ -7,7 +7,7 @@ The C# simulation library (CSSL) is a class library for discrete event simulatio
 ![](https://github.com/JelleAdan/Images/blob/master/Jelle/DES.png)
 
 ## Overview
-CSSL is a C# class library for .NET Core 2.1. On a high level, CSSL comprises the following components.
+CSSL is a C# class library for .NET Core 3.1. On a high level, CSSL comprises the following components.
 
 ![](https://github.com/JelleAdan/Images/blob/master/Jelle/CSSL.png)
 
