@@ -1,5 +1,7 @@
 # Overview
 
+![](https://github.com/JelleAdan/Images/blob/master/Patrick/RLProcess.png)
+
 IPE figure and high level functionality
 
 # Getting started
