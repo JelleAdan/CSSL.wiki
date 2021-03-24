@@ -17,9 +17,7 @@ There are many reinforcement learning libraries available in Python. To make the
 - Explain state
 - Explain GetAction and Act
 
-
-
-`    public class RLLayer : RLLayerBase
+    public class RLLayer : RLLayerBase
     {
         public AccessController ac { get; set; }
 
@@ -31,7 +29,7 @@ There are many reinforcement learning libraries available in Python. To make the
 
             ac = new AccessController(Simulation.MyModel, "Access_controller", this);
         }
-    }`
+    }
 
 OR: Just explain implement `BuildTrainingEnvironment`
 
