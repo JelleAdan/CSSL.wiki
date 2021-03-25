@@ -41,37 +41,29 @@ The user should implement one class derived from the `RLLayerBase` and pass this
 
 Finally the `RLController` wraps everything up and with `Run()` the simulation is started from the C# side.
 
-`namespace AccessControllerExample`
-`{`
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            RLLayer layer = new RLLayer();
-
-            RLController controller = new RLController(layer);
-
-            controller.Run();
-        }
-    }
-}`
-namespace AccessControllerExample
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            RLLayer layer = new RLLayer();
-
-            RLController controller = new RLController(layer);
-
-            controller.Run();
-
-
-        }
-    }
-}
-
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenAccesControllerMain.PNG)
 
+### Python
 
+`from csslrl import rl_layer`
+
+```
+reps = 10
+total_dur = 0
+total_reward = 0
+
+env = rl_layer(r'C:\Users\nxf09565\source\repos\JelleAdan\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1')
+
+for i in range(0, reps):
+
+    before = time.time() 
+
+    state, isdone, info = env.reset()
+    for i in range(0,6000):
+        action = get_random_action(state)
+        state, reward, isdone, info = env.act(action)
+        total_reward += reward
+
+    dur = time.time() - before
+    total_dur += dur
+```
