@@ -1,68 +1,76 @@
-# Overview
+There are many reinforcement learning libraries available in Python. To make them work with CSSL, a RL interface is build with Python. 
+## Getting started
+
+See [CSSL overview](https://github.com/JelleAdan/CSSL/wiki#overview) for the components in CSSL. To use the RL interface, the following steps should be taken.
+
+- Use one or more implementations of `RLElementBase : SchedulingElementBase` in your `Model`. These elements will communicate with your RL agent.
+- Use an implementation of `RLLayerBase` to build your training environment. This class contains your `RLSimulation : Simulation`.
+- There is no need to set any settings in `Experiment`. The training parameters (such as duration and replications) should be set in the RL agent on the Python side.
+
+## Overview
+
+This section explains the use of this interface by means of an example: the AccessController.
+
+- [Link to description of the AccessController problem](https://github.com/JelleAdan/Images/blob/master/Patrick/CSSRL.pdf).
+- [Link to GitHub repository containing Python files for the AccessController](https://github.com/JelleAdan/PyCSSLRL).
+
+On a high level the communication will pass through the following components.
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/RLProcess.png)
 
-IPE figure and high level functionality
 
-# Getting started
+### `RLElementBase : SchedulingElementBase`
 
-There are many reinforcement learning libraries available in Python. To make them work with CSSL, a RL interface is build with Python. This section explains the use of this interface by means of an example: `AccessControllerExample`.
+See the `Dispatcher` class in `namespace CSSL.Examples.AccessController`.
 
-## Building simulation environment
+The user should implement at least one class derived from `RLElementBase` and include it in the `Model`. This element communicates with the RL agent. 
 
+- `GetAction(state, reward)` seeks an action from the RL agent by sending its current `state` and `reward` for the previous action taken. If this method is called, the CSSL simulation pauses, until it receives the action from the RL agent in following method.
+- `Act(action)` receives the `action`, which is an `int`. Now the simulation is resumed within CSSL, until the next `GetAction` is called.
+- Both the `state` and `reward` should be implemented by the user and can either be a `double[]` or `double[][]` and `int` or `double`, respectively.
 
+### `RLLayerBase`
 
-`RLElementBase : SchedulingElementBase`
+See the `RLLayer` class in `namespace CSSL.Examples.AccessController`.
 
-- Explain state
-- Explain GetAction and Act
+The user should implement one class derived from the `RLLayerBase` and pass this to the constructor of the `RLController`.
 
-    public class RLLayer : RLLayerBase
+- Implement the method `BuildTrainingEnvironment` in which the user should create the `RLSimulation : Simulation` and attach a `Model` to it.
+
+### `RLController`
+
+Finally the `RLController` wraps everything up and with `Run()` the simulation is started from the C# side.
+
+`namespace AccessControllerExample`
+`{`
+    class Program
     {
-        public AccessController ac { get; set; }
-
-        public override void BuildTrainingEnvironment()
+        static void Main(string[] args)
         {
-            Settings.WriteOutput = false;
+            RLLayer layer = new RLLayer();
 
-            Simulation = new RLSimulation("Access_controller_simulation");
+            RLController controller = new RLController(layer);
 
-            ac = new AccessController(Simulation.MyModel, "Access_controller", this);
+            controller.Run();
         }
     }
-
-OR: Just explain implement `BuildTrainingEnvironment`
-
-`
+}`
 namespace AccessControllerExample
 {
     class Program
     {
         static void Main(string[] args)
         {
-                RLLayer layer = new RLLayer();
+            RLLayer layer = new RLLayer();
 
-                RLController controller = new RLController(layer, cts);
+            RLController controller = new RLController(layer);
 
-                controller.Run();
+            controller.Run();
+
+
         }
     }
 }
-`
-
-
-`RLLayer : RLLayerBase`
-
-`RLSimulation : Simulation`
-
-`Response`
-
-
-# Elements
-
-
-
-
 
 ![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenAccesControllerMain.PNG)
 
