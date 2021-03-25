@@ -1,4 +1,5 @@
-There are many reinforcement learning libraries available in Python. To make them work with CSSL, a RL interface is build with Python. 
+There are many reinforcement learning libraries available in Python. To make an RL agent work with CSSL, a RL interface is build with Python. This way, a discrete-event simulation can be build in CSSL and a RL agent trained in Python.
+
 ## Getting started
 
 See [CSSL overview](https://github.com/JelleAdan/CSSL/wiki#overview) for the components in CSSL. To use the RL interface, the following steps should be taken.
@@ -41,29 +42,45 @@ The user should implement one class derived from the `RLLayerBase` and pass this
 
 Finally the `RLController` wraps everything up and with `Run()` the simulation is started from the C# side.
 
-![](https://github.com/JelleAdan/Images/blob/master/Patrick/PrintscreenAccesControllerMain.PNG)
+```
+namespace AccessControllerExample
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            RLLayer layer = new RLLayer();
+
+            RLController controller = new RLController(layer);
+
+            controller.Run();
+        }
+    }
+}
+```
 
 ### Python
 
+In the [PyCSSLRL repository](https://github.com/JelleAdan/PyCSSLRL) the file `csslrl.py` can be found. The user should import the `rl_layer`
+
 `from csslrl import rl_layer`
 
-```
-reps = 10
-total_dur = 0
-total_reward = 0
+as is done in `access_controller_cssl.py` for the example.
 
-env = rl_layer(r'C:\Users\nxf09565\source\repos\JelleAdan\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1')
+The path to where the CSSL.dll is located should be passed to the rl_layer to build the environment. The environment can be used as follows:
+
+```
+env = rl_layer(r'C:\...\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1')
+
+reps = 10
 
 for i in range(0, reps):
-
-    before = time.time() 
 
     state, isdone, info = env.reset()
     for i in range(0,6000):
         action = get_random_action(state)
-        state, reward, isdone, info = env.act(action)
-        total_reward += reward
-
-    dur = time.time() - before
-    total_dur += dur
+        state, reward, isdone = env.act(action)
+        
+        if isdone:
+            break
 ```
