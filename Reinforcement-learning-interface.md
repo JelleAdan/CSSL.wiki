@@ -8,12 +8,13 @@ See [CSSL overview](https://github.com/JelleAdan/CSSL/wiki#overview) for the com
 - Use an implementation of `RLLayerBase` to build your training environment. This class contains your `RLSimulation : Simulation`.
 - There is no need to set any settings in `Experiment`. The training parameters (such as duration and replications) should be set in the RL agent on the Python side.
 
-## Overview
-
 This section explains the use of this interface by means of an example: the AccessController.
 
 - [Link to description of the AccessController problem](https://github.com/JelleAdan/Images/blob/master/Patrick/CSSRL.pdf).
-- [Link to GitHub repository containing Python files for the AccessController](https://github.com/JelleAdan/PyCSSLRL).
+- [Link to CSSL Github repository](https://github.com/JelleAdan/CSSL). Run `AccessController.Program` to start it up on the C# side. The different classes used to build this system can be found in `CSSL.Examples.AccessController`
+- [Link to GitHub repository containing Python files for the AccessController](https://github.com/JelleAdan/PyCSSLRL). Change the path in `access_controller_cssl.py` as explained [Python](#python) section, and run it to start it up on the Python side.
+
+## Overview
 
 On a high level the communication will pass through the following components.
 
