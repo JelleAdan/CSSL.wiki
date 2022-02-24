@@ -52,7 +52,7 @@ namespace AccessControllerExample
         {
             RLLayer layer = new RLLayer();
 
-            RLController controller = new RLController(layer);
+            RLController controller = new RLController(layer, 1000);
 
             controller.Run();
         }
