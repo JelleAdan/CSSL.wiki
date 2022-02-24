@@ -62,6 +62,8 @@ namespace AccessControllerExample
 }
 ```
 
+`int responseLength = 1000` sets the 
+
 ### Python
 
 In the [PyCSSLRL repository](https://github.com/JelleAdan/PyCSSLRL) the file `csslrl.py` can be found. The user should import the `rl_layer`
