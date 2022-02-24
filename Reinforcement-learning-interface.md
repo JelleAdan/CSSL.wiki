@@ -62,7 +62,7 @@ namespace AccessControllerExample
 }
 ```
 
-`int responseLength = 1000` sets the allocated bytes for the memory(-mapped file) for the response. The response is the state, rewards, isDone and info combined. In applications where the response gets bigger (for instance with large state spaces), make sure to sufficiently increase the allocated memory. This should be aligned with the set value of `response_length` on the Python side.
+`int responseLength = 1000` sets the allocated bytes for the memory(-mapped file) for the response. The response is the state, rewards, isDone and info combined. In applications where the response gets bigger, for instance with large state spaces, make sure to sufficiently increase the allocated memory. This should be aligned with the set value of `response_length` on the Python side.
 
 ### Python
 
