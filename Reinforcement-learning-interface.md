@@ -28,7 +28,7 @@ See the `Dispatcher` class in `namespace CSSL.Examples.AccessController`.
 
 The user should implement at least one class derived from `RLElementBase` and include it in the `Model`. This element communicates with the RL agent. 
 
-- `GetAction(state, reward)` seeks an action from the RL agent by sending its current `state` and `reward` for the previous action taken. If this method is called, the CSSL simulation pauses, until it receives the action from the RL agent in following method.
+- `GetAction(state, reward)` seeks an action from the RL agent by sending its current `state` and `reward` for the previous action taken. If this method is called, the CSSL simulation pauses, until it receives the action from the RL agent in following method. Make sure to call the `GetAction(state, reward)` **not more than once per CSSLEvent**.
 - `Act(action)` receives the `action`, which is an `int`. Now the simulation is resumed within CSSL, until the next `GetAction` is called.
 - Both the `state` and `reward` should be implemented by the user and can either be a `double[]` or `double[][]` and `int` or `double`, respectively.
 
