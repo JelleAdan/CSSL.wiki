@@ -50,9 +50,11 @@ namespace AccessControllerExample
     {
         static void Main(string[] args)
         {
+            int responseLength = 1000;
+
             RLLayer layer = new RLLayer();
 
-            RLController controller = new RLController(layer, 1000);
+            RLController controller = new RLController(layer, responseLength);
 
             controller.Run();
         }
@@ -71,7 +73,8 @@ as is done in `access_controller_cssl.py` for the example.
 The path to where the CSSL.dll is located should be passed to the rl_layer to build the environment. The environment can be used as follows:
 
 ```
-env = rl_layer(r'C:\...\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1', 1000)
+response_length = 1000
+env = rl_layer(r'C:\...\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1', response_length)
 
 reps = 10
 
