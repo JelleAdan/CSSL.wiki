@@ -71,7 +71,7 @@ as is done in `access_controller_cssl.py` for the example.
 The path to where the CSSL.dll is located should be passed to the rl_layer to build the environment. The environment can be used as follows:
 
 ```
-env = rl_layer(r'C:\...\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1')
+env = rl_layer(r'C:\...\CSSL\AccessControllerExample\bin\Release\netcoreapp3.1', 1000)
 
 reps = 10
 
