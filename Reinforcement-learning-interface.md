@@ -13,6 +13,7 @@ This section explains the use of this interface by means of an example: the Acce
 - [Link to description of the AccessController problem](https://github.com/JelleAdan/Images/blob/master/Patrick/CSSRL.pdf).
 - [Link to CSSL Github repository](https://github.com/JelleAdan/CSSL). Run `AccessController.Program` to start it up on the C# side. The different classes used to build this system can be found in `CSSL.Examples.AccessController`
 - [Link to GitHub repository containing Python files for the AccessController](https://github.com/JelleAdan/PyCSSLRL). Change the path in `access_controller_cssl.py` as explained [Python](#python) section, and run it to start it up on the Python side.
+- Make sure the the allocated memory for the response, the `responseLength`, is aligned on both the C# and Python side.
 
 ## Overview
 
