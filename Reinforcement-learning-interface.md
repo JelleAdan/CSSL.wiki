@@ -31,7 +31,7 @@ The user should implement at least one class derived from `RLElementBase` and in
 - `GetAction(state, reward)` seeks an action from the RL agent by sending its current `state` and `reward` for the previous action taken. If this method is called, the CSSL simulation pauses, until it receives the action from the RL agent in following method. Make sure to call the `GetAction(state, reward)` **not more than once per CSSLEvent**.
 - `Act(action)` receives the `action`, which is an `int`. Now the simulation is resumed within CSSL, until the next `GetAction` is called.
 - Both the `state` and `reward` should be implemented by the user and can either be a `double[]` or `double[][]` and `int` or `double`, respectively.
-- `SendFinalResponse(state, reward)` stops the simulation from the C# side. It sends the final response to the RL agent and sets the `isDone` flag to true.
+- `SendFinalResponse(state, reward)` stops the simulation from the C# side. If this method is called, it sets the `isDone` flag to true and sends the final response to the RL agent. Make sure to implement a correct handling (either reset the environment or stop the complete simulation) in the RL agent if the `isDone` is true.
 
 ### `RLLayerBase`
 
